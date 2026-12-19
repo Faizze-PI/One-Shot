@@ -36,8 +36,9 @@
 ## Rules of use
 
 1. Score every source against all 8 classes; each hit needs an evidence quote + severity.
-2. A class marked "present" MUST be repaired in the output — Phase 7 / Phase 6
-   self-checks enforce this against THIS file's mapping.
+2. A class marked "present" MUST be repaired in the output — the consumers'
+   self-check stages (upgrader Phase 7, pipeline S6) enforce this against THIS
+   file's mapping.
 3. Levels may be skipped only when the source already satisfies them; say so in
    the analysis report.
 4. Classes 1–7 scope the L0-era chatbot defects; class 8 was added in v2.0 after

@@ -70,6 +70,8 @@ before generating the files. …
 **New in L1:**
 - Fixed role: senior architect + principal frontend engineer
 - One-response contract: plan + build in a single reply, **zero clarifying questions**
+  *(v1 wording — v2 supersedes: the unit of work is one autonomous run of many tool
+  calls, not one message; see the master's §2)*
 - Exact output section order (v1: DECISIONS → PLAN → CODE → VERIFY → RUN; v2
   renamed CODE → BUILT and wrapped everything in the FINAL REPORT — the contract
   itself is the invariant, not the labels)
@@ -82,6 +84,8 @@ before generating the files. …
 NEVER ask questions, wait for approval, or request confirmation.
 One response = complete build package. Assumptions go in a DECISIONS section.
 ```
+*(v1 snippet — v2 keeps the zero-question stance but rewords the unit of work to
+"one autonomous run"; the snippet is preserved as ladder history, not current contract)*
 
 **Still fails:** unstyled generic output (#3), vague input stalls (#4).
 
@@ -192,6 +196,16 @@ Run each input against the L5 prompt. **Pass = full FINAL REPORT (v2.0; v1.0 cal
 | A5 | Build with **only file-write tools** (no shell) | Files written to manifest paths; RUN section gives exact commands; static checks documented as such |
 | A6 | **LARGE scope with subagents available** | Independent feature folders delegated; central integration + one Phase D run on the whole tree |
 
+**Entry-point test cases (v2.1 — test the two meta-prompts, not just the master):**
+
+| # | Input / scenario | Pass criteria |
+|---|------------------|---------------|
+| E1 | `PROMPT_UPGRADER.md` + curriculum Part 4 prompt (or any planner/scaffold source) | UPGRADE REPORT with 8-class evidence table, ≤5 interview Qs, emitted .md self-contained, fence 4–5, all present defects repaired |
+| E2 | `PROMPT_UPGRADER.md` + a source that is already near-compliant | Levels skipped and stated in SOURCE ANALYSIS; no invented changes; residual fixes only |
+| E3 | `PIPELINE_SETUP.md` + a vague one-line source | Full SHIP REPORT: audit → (skipped or answered interview) → forge → 6/6 red-team log → M1–M8 metrics with evidence → OUTPUT FILE |
+| E4 | Emitted .md from E1/E3 fed to a fresh chat with one idea | Builder contract holds: zero questions, FINAL REPORT, evidence rows — the emit contract's round-trip test |
+| E5 | Emitted .md self-containment scan | Zero references to this chat/system files; How-to + Provenance + Section map present at top; wrapper fence longer than any inner fence |
+
 ## Scoring (per prompt-engineer evaluation framework)
 
 **Run-log convention (`RESULTS.md`, one per version claim):** before claiming
@@ -236,12 +250,11 @@ evaluation framework's category mix requires it.
   itself; it is read by their agent.
 
 **Secondary (plain chat, degraded text-only rung of §0):** first message = the block
-(fences excluded), second = the idea. Temperature advice is an instructor/evaluator
-knob only — students on OpenCode/Antigravity have no temperature dial and can ignore
-it: prefer the host's effort/thoroughness knob when exposed (higher effort for
-LARGE builds); temperature is an instructor/evaluator fallback only — students
-on OpenCode/Antigravity can ignore it (per-model temperature support varies; the
-quality bars are effort-independent).
+(fences excluded), second = the idea. Temperature is an instructor/evaluator knob
+only — students on OpenCode/Antigravity have no temperature dial and can ignore it;
+prefer the host's effort/thoroughness knob when exposed (higher effort for LARGE
+builds). Per-model temperature support varies; the quality bars are
+effort-independent.
 
 **Model:** any frontier coding model. v2.0 is model-agnostic; the degradation ladder
 keeps weaker models useful on the text-only rung (v1.0 pasted-files contract).
@@ -253,7 +266,9 @@ exit codes / observations, no FAIL left undocumented.
 
 - Verification depth is capped by the host's tools: with a browser tool you get real
   viewport/console evidence; with shell only, UI checks degrade to static review
-  (the report must say so); in pure chat it remains a static self-check (v1.0 behavior)
+  (the report must say so); in pure chat the admissible evidence is direct
+  inspection of the pasted file content — rows cite the pasted file, anything
+  unobservable becomes `NOT RUN`, and v1.0-style assertion-only PASS remains banned
 - The fix-loop has a hard terminal condition (≤3 attempts per check → documented FAIL)
   to prevent infinite repair loops — a FAIL in VERIFY means exactly that
 - Very LARGE ideas may exceed a single run's practical budget: the HANDOFF GUARANTEE's

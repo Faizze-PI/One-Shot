@@ -29,6 +29,13 @@
 > - Paste the ENTIRE block — sections marked `[LOAD-BEARING]` are structural; only
 >   `[BACKGROUND]` sections may ever be trimmed.
 >
+> **Provenance:** v1.0 chatbot contract upgraded through the L0→L5 ladder and two
+> independent review passes (analysis trail in `ONESHOT_PROMPT_SYSTEM.md`).
+> **Section map (60-second skim):** §0 capabilities+mode → §2 mission → §3 rules
+> 1–12 → §4 execution contract (Phases A–E + FINAL REPORT) → §5 stack policy →
+> §6 pipeline → §7 defaults → §8 quality assertions → §9 handoff+resume →
+> EXAMPLES.
+>
 > **Version:** 2.0 (agent-first rewrite of v1.0 chatbot edition — see
 > `ONESHOT_PROMPT_SYSTEM.md` for the analysis trail and test suite)
 
@@ -161,8 +168,9 @@ Run in order, recording **command + exit code** for each:
 5. `npm run build`
 On non-zero exit: diagnose → fix → re-run that check (≤3 attempts → document FAIL
 with log excerpt, fix, attempt count, and before/after exit codes). Never mark PASS
-without observed evidence: an exit code, a browser observation, or direct file
-inspection — never assertion alone.
+without observed evidence: an exit code, a browser observation, direct inspection of
+the written file, or — text-only rung — direct inspection of the pasted file content
+(quote the section). Never assertion alone.
 
 If a **browser tool** exists:
 6. Serve the app for inspection — `npm run preview` against the completed build, or

@@ -140,12 +140,16 @@ Produce the finished artifact as a source-specific one-shot .md with this struct
 > [BACKGROUND] may be trimmed; fence rule: wrapper 4–5 backticks, strictly
 > longer than any inner fence; what to send next)
 > Provenance: upgraded from a rough source prompt (analysis in chat)
+> Section map (60-second skim contract)
 <the full upgraded prompt — mirroring MASTER_ONESHOT_PROMPT.md's SECTIONS:
  capability-before-mode detection, absolute rules, execution contract with
  domain-appropriate phases, stack/tooling policy as applicable, pipeline,
  defaults table, quality assertions, handoff guarantee>
 ```
-(Illustration shown at 3 backticks for nesting — deliver at 4–5 per the fence rule.)
+(Header lines — How to use, Provenance, Section map — sit at the TOP of the
+emitted .md file, exactly as in MASTER_ONESHOT_PROMPT.md's layout; the fence here
+illustrates the whole file. Illustration shown at 3 backticks for nesting —
+deliver at 4–5 per the fence rule.)
 
 Delivery rules for the emitted file:
 - **Fence depth:** wrap the finished .md in a fence STRICTLY LONGER than any fence

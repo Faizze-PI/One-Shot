@@ -139,6 +139,10 @@ Structure:
 <full prompt: capability-before-mode §0 → mission → absolute rules → execution
  contract → stack policy → pipeline → defaults → quality assertions → handoff>
 ```
+(Header lines — How to use, Provenance, Section map — sit at the TOP of the
+emitted .md file, exactly as in MASTER_ONESHOT_PROMPT.md's layout; the fence here
+illustrates the whole file. Illustration at 3 backticks for nesting — deliver
+at 4–5 per the fence rule.)
 Delivery: wrapper fence STRICTLY longer (4–5 backticks) than any inner fence;
 web mechanics only for web domains; if file-write exists save as
 `<slug>-ONESHOT.md` and paste path + How-to (else paste whole; if over budget,

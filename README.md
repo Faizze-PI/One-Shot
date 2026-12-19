@@ -39,7 +39,7 @@ Paste-ready prompts for agentic coding runtimes (OpenCode, Antigravity, and simi
 
 ## Verification status
 
-- Two independent review passes (line-level fix verification + external benchmark against current official agent-prompt guidance) — all findings applied.
+- Two independent review passes (line-level fix verification + external benchmark against current official agent-prompt guidance) — all high-value findings applied; 3 alignment gaps (XML tagging, NEVER-density tuning, anti-slop negative lists) deliberately deferred and priced into the audit score.
 - Fence integrity: all paste blocks verified programmatically (outer fence strictly longer than any inner fence).
 - Live-run baseline: pending — see the `RESULTS.md` convention in `ONESHOT_PROMPT_SYSTEM.md` before claiming any `vX.Y`.
 
