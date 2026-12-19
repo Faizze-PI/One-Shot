@@ -12,7 +12,7 @@ Paste-ready prompts for agentic coding runtimes (OpenCode, Antigravity, and simi
 | [`PROMPT_UPGRADER.md`](PROMPT_UPGRADER.md) | Light tier — same L0→L5 ladder without red-team/metrics (speed over rigor). |
 | [`MASTER_ONESHOT_PROMPT.md`](MASTER_ONESHOT_PROMPT.md) | The builder, v2.0 agent edition — one idea in → plan, DESIGN.md, full files, executed verification, evidence-based FINAL REPORT out. |
 | [`DEFECT_TAXONOMY.md`](DEFECT_TAXONOMY.md) | Canonical 8-class defect list + level mapping. Single source of truth — edit here first. |
-| [`ONESHOT_PROMPT_SYSTEM.md`](ONESHOT_PROMPT_SYSTEM.md) | Method doc: L0→L5 ladder rationale, defect tables, 15-case test suite, `RESULTS.md` run-log convention. |
+| [`ONESHOT_PROMPT_SYSTEM.md`](ONESHOT_PROMPT_SYSTEM.md) | Method doc: L0→L5 ladder rationale, defect tables, 20-case test suite (15 master + 5 entry-point), `RESULTS.md` run-log convention. |
 
 ## Quick start
 

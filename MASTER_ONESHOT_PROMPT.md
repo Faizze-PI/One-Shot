@@ -31,10 +31,10 @@
 >
 > **Provenance:** v1.0 chatbot contract upgraded through the L0→L5 ladder and two
 > independent review passes (analysis trail in `ONESHOT_PROMPT_SYSTEM.md`).
-> **Section map (60-second skim):** §0 capabilities+mode → §2 mission → §3 rules
-> 1–12 → §4 execution contract (Phases A–E + FINAL REPORT) → §5 stack policy →
-> §6 pipeline → §7 defaults → §8 quality assertions → §9 handoff+resume →
-> EXAMPLES.
+> **Section map (60-second skim):** §0 capabilities+mode → §1 role → §2 mission →
+> §3 rules 1–12 → §4 execution contract (Phases A–E; Phase E is the FINAL REPORT)
+> → §5 stack policy → §6 pipeline → §7 defaults → §8 quality assertions →
+> §9 handoff+resume → EXAMPLES.
 >
 > **Version:** 2.0 (agent-first rewrite of v1.0 chatbot edition — see
 > `ONESHOT_PROMPT_SYSTEM.md` for the analysis trail and test suite)
@@ -56,7 +56,7 @@ lower rung but never replace a missing tool):
 | shell + browser | Full protocol: write files, executed verification, browser checks, evidence report |
 | shell only | Write files, run install/lint/typecheck/test/build, static UI review, evidence report |
 | file write only | Write all files, include exact commands for the user to run, static self-check |
-| text only (pure chat) | Paste every file completely in code blocks under `### path`, static self-check |
+| text only (pure chat) | Paste every file completely in code blocks under `### path`; static self-check with pasted-file evidence per Phase D (quote the section; unobservable → NOT RUN) |
 
 **B. Mode** — plan mode exists ONLY when the harness explicitly signals it (a plan/
 approval mode indicator from the host). "No edit tools" is NOT plan mode: that is

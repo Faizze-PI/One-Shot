@@ -195,14 +195,15 @@ Run each input against the L5 prompt. **Pass = full FINAL REPORT (v2.0; v1.0 cal
 | A4 | Build with **browser tool available** | Screenshots at 1440×900 + 390×844, console-error count = 0 recorded, viewport observations in VERIFY |
 | A5 | Build with **only file-write tools** (no shell) | Files written to manifest paths; RUN section gives exact commands; static checks documented as such |
 | A6 | **LARGE scope with subagents available** | Independent feature folders delegated; central integration + one Phase D run on the whole tree |
+| A7 | Text-only rung (pure chat, no tools) | PASS rows cite quoted pasted-file sections; unobservable checks are `NOT RUN` with rung reason; zero assertion-only PASS |
 
-**Entry-point test cases (v2.1 — test the two meta-prompts, not just the master):**
+**Entry-point test cases (test the two meta-prompts, not just the master):**
 
 | # | Input / scenario | Pass criteria |
 |---|------------------|---------------|
 | E1 | `PROMPT_UPGRADER.md` + curriculum Part 4 prompt (or any planner/scaffold source) | UPGRADE REPORT with 8-class evidence table, ≤5 interview Qs, emitted .md self-contained, fence 4–5, all present defects repaired |
 | E2 | `PROMPT_UPGRADER.md` + a source that is already near-compliant | Levels skipped and stated in SOURCE ANALYSIS; no invented changes; residual fixes only |
-| E3 | `PIPELINE_SETUP.md` + a vague one-line source | Full SHIP REPORT: audit → (skipped or answered interview) → forge → 6/6 red-team log → M1–M8 metrics with evidence → OUTPUT FILE |
+| E3 | `PIPELINE_SETUP.md` + a vague one-line source | Full SHIP REPORT in S8 order: audit → interview → research → forge notes → red-team (6/6 log) → output file → metrics (M1–M8 with evidence) → confidence |
 | E4 | Emitted .md from E1/E3 fed to a fresh chat with one idea | Builder contract holds: zero questions, FINAL REPORT, evidence rows — the emit contract's round-trip test |
 | E5 | Emitted .md self-containment scan | Zero references to this chat/system files; How-to + Provenance + Section map present at top; wrapper fence longer than any inner fence |
 

@@ -134,7 +134,8 @@ Structure:
 > overwrite; chat: block first, idea second; paste-whole, only [BACKGROUND]
 > trimmed; fence rule: wrapper 4–5 backticks, strictly longer than any inner
 > fence; what to send next)
-> Provenance: forged by PIPELINE SETUP (audit + red-team in chat)
+> Provenance: forged by PIPELINE SETUP (audit + red-team performed during the
+> forge run)
 > Section map (60-second skim contract)
 <full prompt: capability-before-mode §0 → mission → absolute rules → execution
  contract → stack policy → pipeline → defaults → quality assertions → handoff>

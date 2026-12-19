@@ -139,7 +139,8 @@ Produce the finished artifact as a source-specific one-shot .md with this struct
 > files; chat rung: paste block first, idea second; paste-whole rule — only
 > [BACKGROUND] may be trimmed; fence rule: wrapper 4–5 backticks, strictly
 > longer than any inner fence; what to send next)
-> Provenance: upgraded from a rough source prompt (analysis in chat)
+> Provenance: upgraded from a rough source prompt (analysis performed during the
+> upgrade run)
 > Section map (60-second skim contract)
 <the full upgraded prompt — mirroring MASTER_ONESHOT_PROMPT.md's SECTIONS:
  capability-before-mode detection, absolute rules, execution contract with
