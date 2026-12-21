@@ -41,7 +41,12 @@ Paste-ready prompts for agentic coding runtimes (OpenCode, Antigravity, and simi
 
 - Two independent review passes (line-level fix verification + external benchmark against current official agent-prompt guidance) — all high-value findings applied; 3 alignment gaps (XML tagging, NEVER-density tuning, anti-slop negative lists) deliberately deferred and priced into the audit score.
 - Fence integrity: all paste blocks verified programmatically (outer fence strictly longer than any inner fence).
-- Live-run baseline: pending — see the `RESULTS.md` convention in `ONESHOT_PROMPT_SYSTEM.md` before claiming any `vX.Y`.
+- Live-run baseline: **complete** — first run recorded in `RESULTS.md`
+  (SynapseCanvas, 2026-12-21): 5/5 metrics vs target, A4 + E4 + E5 cases
+  PASS, 2/2 adversarial cases PASS, 7 logged build attempts, browser
+  verification at 1440×900 + 390×844 with zero console errors. Screenshots
+  and round-trip fixtures in `evidence/`. Further `vX.Y` claims require a new
+  `RESULTS.md` entry with a delta line.
 
 ## License
 

@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "n-note",
+      "type": "note",
+      "position": {
+        "x": 60,
+        "y": 80
+      },
+      "data": {
+        "title": "Astra Venn",
+        "tags": [
+          "#character"
+        ],
+        "accentColor": "#6C8CFF",
+        "markdown": "Signal-thief from the lower stacks. Her rival appears properly in [[Static Bloom]].\n\nShe hears the city memory as static."
+      },
+      "measured": {
+        "width": 320,
+        "height": 308
+      }
+    },
+    {
+      "id": "n-story",
+      "type": "story",
+      "position": {
+        "x": 480,
+        "y": 60
+      },
+      "data": {
+        "title": "Static Bloom",
+        "tags": [
+          "#chapter"
+        ],
+        "accentColor": "#A78BFA",
+        "chapterOrder": 1,
+        "mood": "electric",
+        "summary": "Astra walks into the memory-market looking for a stolen name.",
+        "markdown": "The market hummed in twelve languages at once. Astra kept her hood down and\nfollowed the blue thread of static until it stopped at a stall with no vendor."
+      },
+      "measured": {
+        "width": 320,
+        "height": 398
+      }
+    },
+    {
+      "id": "n-chat",
+      "type": "chat",
+      "position": {
+        "x": 900,
+        "y": 60
+      },
+      "data": {
+        "title": "Rooftop signal",
+        "tags": [
+          "#scene"
+        ],
+        "accentColor": "#5EEAD4",
+        "wallpaperUrl": "linear-gradient(135deg, #111722 0%, #2b1f5e 55%, #6c8cff 140%)",
+        "speakers": [
+          {
+            "name": "Astra",
+            "color": "#6C8CFF",
+            "align": "left"
+          },
+          {
+            "name": "Kai",
+            "color": "#F472B6",
+            "align": "right"
+          }
+        ],
+        "messages": [
+          {
+            "id": "m1",
+            "senderName": "Astra",
+            "senderColor": "#6C8CFF",
+            "align": "left",
+            "text": "Tell me the name again. Slowly.",
+            "timestamp": "2026-12-19T20:01:00.000Z"
+          },
+          {
+            "id": "m2",
+            "senderName": "Kai",
+            "senderColor": "#F472B6",
+            "align": "right",
+            "text": "You will not like it. It is yours.",
+            "timestamp": "2026-12-19T20:01:30.000Z"
+          }
+        ]
+      },
+      "measured": {
+        "width": 320,
+        "height": 444
+      }
+    },
+    {
+      "id": "n-job",
+      "type": "job",
+      "position": {
+        "x": 60,
+        "y": 460
+      },
+      "data": {
+        "title": "Worldbuilding tasks",
+        "tags": [
+          "#todo"
+        ],
+        "accentColor": "#FBBF24",
+        "priority": "high",
+        "tasks": [
+          {
+            "id": "t1",
+            "text": "Map the memory-market",
+            "done": true
+          },
+          {
+            "id": "t2",
+            "text": "Name the archivist",
+            "done": false
+          },
+          {
+            "id": "t3",
+            "text": "Design the signal ritual",
+            "done": false
+          }
+        ]
+      },
+      "measured": {
+        "width": 320,
+        "height": 376
+      }
+    },
+    {
+      "id": "n-0640edd2-29ab-4496-97a5-992b4d1ace56",
+      "type": "note",
+      "position": {
+        "x": 686.0171142463533,
+        "y": 440.4388821584126
+      },
+      "data": {
+        "title": "Untitled note",
+        "tags": [],
+        "accentColor": "#A78BFA",
+        "markdown": "Testing auto-edges: see [[Rooftop signal]] for the scene."
+      },
+      "measured": {
+        "width": 320,
+        "height": 277
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-story-chat",
+      "source": "n-story",
+      "target": "n-chat",
+      "sourceHandle": "out-right",
+      "targetHandle": "in-left",
+      "type": "labeled",
+      "data": {
+        "label": "next scene"
+      }
+    },
+    {
+      "id": "e-story-job",
+      "source": "n-story",
+      "target": "n-job",
+      "sourceHandle": "out-bottom",
+      "targetHandle": "in-top",
+      "type": "labeled",
+      "data": {
+        "label": "blocks"
+      }
+    },
+    {
+      "id": "wiki:n-note:n-story",
+      "source": "n-note",
+      "target": "n-story",
+      "sourceHandle": "out-right",
+      "targetHandle": "in-left",
+      "type": "labeled",
+      "style": {
+        "strokeDasharray": "6 4"
+      },
+      "data": {
+        "label": "links"
+      }
+    },
+    {
+      "id": "wiki:n-0640edd2-29ab-4496-97a5-992b4d1ace56:n-chat",
+      "source": "n-0640edd2-29ab-4496-97a5-992b4d1ace56",
+      "target": "n-chat",
+      "sourceHandle": "out-right",
+      "targetHandle": "in-left",
+      "type": "labeled",
+      "style": {
+        "strokeDasharray": "6 4"
+      },
+      "data": {
+        "label": "links"
+      }
+    }
+  ],
+  "removedWiki": []
+}
