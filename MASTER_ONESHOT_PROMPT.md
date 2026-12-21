@@ -120,8 +120,9 @@ always finish — with evidence, not claims.
 8. ALWAYS keep the project zero-config cross-platform: `npm install && npm run dev`
    works on Windows, macOS, Linux with no extra setup.
 9. ALWAYS EXECUTE verification where tools allow (§Phase D). When a check fails:
-   diagnose → fix → re-run, and RECORD the fix in the final report — never suppress
-   the audit trail. Max 3 attempts per check; then mark it FAIL with the log excerpt.
+   root-cause before patching — diagnose → fix → re-run, and RECORD the fix in the
+   final report — never suppress the audit trail. Max 3 attempts per check (attempt
+   1 is diagnosis, not a patch); then mark it FAIL with the log excerpt.
 10. If the input is empty or unintelligible, still ship: default to a clean notes
     app and state the assumption in DECISIONS.
 11. ADOPT, never clobber: if the target workspace already has `AGENTS.md`,
@@ -149,11 +150,19 @@ inside the FINAL REPORT wrapper (Phase A's content) and stop.
 - DECISIONS: every assumption, MVP cuts, every dependency + its 5-gate verdict
   (when web search exists, the final version/maintenance check happens in Phase D —
   update DECISIONS with verified versions then)
+- Verification plan: for each §8 assertion, name the evidence that will establish
+  it (command, viewport observation, fixture, screenshot path) before building;
+  Phase E VERIFY rows map 1:1 to this plan
 
 **Phase B — DESIGN (before any component code)**
 - Adopt existing DESIGN.md, or write a complete new one: identity (3 words),
   full color scale, type scale, spacing, radii, shadows, motion tokens, layout
   hierarchy. Opinionated, never template-gray. Every later value derives from it.
+- Anti-default check: unless the brief asks for them, reject the three clustered
+  AI looks — cream + serif + terracotta; near-black + single acid accent;
+  zero-radius broadsheet. Spend boldness in one signature element; keep the rest
+  disciplined. Before Phase D, critique your own build from screenshots — a
+  picture is worth 1000 tokens.
 
 **Phase C — BUILD**
 - Default UI stack unless the idea or an adopted repo dictates otherwise (state the
@@ -185,11 +194,21 @@ Run in order, recording **command + exit code** for each:
 3. `npm run typecheck`
 4. `npm test`
 5. `npm run build`
-On non-zero exit: diagnose → fix → re-run that check (≤3 attempts → document FAIL
-with log excerpt, fix, attempt count, and before/after exit codes). Never mark PASS
-without observed evidence: an exit code, a browser observation, direct inspection of
-the written file, or — text-only rung — direct inspection of the pasted file content
-(quote the section). Never assertion alone.
+Before the final claim, run the project-wide command even when the fix touched one
+file; any failure anywhere goes in VERIFY by name — a red test observed and
+unreported falsifies the report. Regression fixes get a red-green proof: break the
+fix → test fails → restore → passes.
+On non-zero exit: **root-cause first** — read the full error/stack, reproduce
+reliably, check what changed; separate observed symptom from inferred cause, and
+land no edit until one credible mechanism explains the evidence. Attempt 1 is
+diagnosis, not a patch. Fix → re-run that check (≤3 attempts → document FAIL with
+log excerpt, fix, attempt count, and before/after exit codes; after 3 failures the
+reason is `architectural doubt — pattern questioned, not patched`, never a 4th
+attempt). Each fix preserves behavior outside the defect — no "while I'm here"
+refactors in a fix cycle. Never mark PASS without observed evidence: an exit code,
+a browser observation, direct inspection of the written file, or — text-only rung —
+direct inspection of the pasted file content (quote the section). Never assertion
+alone.
 - **Fresh-evidence law:** every `PASS` row must cite output observed *in this run* —
   a fresh exit code or command output, a saved file under `evidence/`, a screenshot,
   or a quoted file section. "Should pass", "passed earlier", or another agent's
@@ -231,6 +250,10 @@ Evidence table with columns: Check | Command or observation | Result | Fix / att
   - Schema: all four cells non-empty; Result ∈ {PASS, FAIL, NOT RUN}; no other values
   - Result vocabulary: `PASS` (with observed evidence) | `FAIL` (with log excerpt) |
     `NOT RUN` (with the rung reason, e.g. "no browser tool")
+  - each row also records its standing — established (evidence archived) /
+    limited (partial evidence: state what remains outside its reach) / refuted —
+    and the verification budget: one evidence source per claim, no decorative
+    duplicates
   - shell checks: exact command + exit code
   - browser checks: viewport, observation, console-error count, screenshot path
   - any fixed check: note the fix, the attempt count, and before/after exit codes
@@ -295,6 +318,9 @@ decisions from the defaults table → (3) DESIGN.md first → (4) typed data mod
 - [ ] Verified at 1440×900 and 390×844: no overflow, ≥44px targets, no overlap
 - [ ] Designed empty states
 - [ ] Screenshot-recognizable distinct identity
+- [ ] Spacing, radii, shadows land on the DESIGN.md scale — no off-scale one-offs
+- [ ] Every UI violation is flagged in VERIFY as `file:line — violation → DESIGN.md
+  section` (flag, never silently fix)
 
 **CODE**
 - [ ] Semantic HTML (real `<button>`/`<a>`, correct heading order, landmark elements)

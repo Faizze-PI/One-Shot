@@ -65,9 +65,10 @@ delta line.
 ### VERIFY — build attempt log (SynapseCanvas baseline)
 
 Fixes were applied only after root-cause diagnosis; each attempt records exact
-exit codes (`typecheck / lint / test / build`). AT1–AT7 are the run's in-memory
-record (raw per-attempt logs were never archived — pre-A1); AT8 is the first
-attempt with a full archived log (`evidence/p0-attempt-log.txt`).
+exit codes (`typecheck / lint / test / build`). AT1–AT7 rows are **reconstructed**
+from the run's session record (exit codes + root-cause notes; raw per-attempt logs
+were never archived — pre-A1); AT8 is the first attempt with a full archived log
+(`evidence/p0-attempt-log.txt`).
 
 | AT | Exit codes | Root cause → fix |
 |---|---|---|

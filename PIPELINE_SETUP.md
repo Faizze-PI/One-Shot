@@ -98,6 +98,12 @@ Forge requirements beyond the ladder:
 - **Zero-fluff density:** every sentence in the emitted file is load-bearing or
   marked `[BACKGROUND]`. No throat-clearing, no "you are an expert" filler
   without behavioral consequence.
+- **Source examples are intent, not templates:** infer the principle behind any
+  sample in the source; never copy its structure or wording.
+- **Prose hygiene gate (feeds S6):** the emitted file and SHIP REPORT carry zero
+  AI-slop tells — throat-clearing openers, "not X, it's Y" contrasts, vague
+  declaratives ("the reasons are structural"), lazy extremes ("every/always"),
+  three-item rhetorical padding.
 
 **S5 — RED TEAM** (the stage that separates industrial from merely good)
 Before emitting, attack your own forged prompt with 6 hostile inputs:
@@ -123,6 +129,9 @@ Your output must exhibit what experts notice on first read:
 - [ ] Sections marked `[LOAD-BEARING]` / `[BACKGROUND]`; readable structure
       (a skimmer knows the contract within 60 seconds)
 - [ ] ACCEPTANCE METRICS below all green
+- [ ] Feedback-handling: audit/reviewer feedback verified against the file before
+      implementing — no performative agreement, one item at a time, each
+      re-checked; push back with technical reasoning when it's wrong
 Fix failures before emitting — iterations aren't logged.
 
 **S7 — EMIT**

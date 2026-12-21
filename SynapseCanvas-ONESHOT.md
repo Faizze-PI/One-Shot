@@ -77,6 +77,17 @@ scripts `dev · build · preview · lint · format · typecheck · test`.
   edges; broken links are inert, not errors.
 - **Persistence rig:** every mutation survives reload; export→clear→import
   restores exact state; quota errors surface in plain language, never crash.
+- **FitView padding rig:** `fitViewOptions.padding` uses explicit px strings
+  (e.g. `{top:'32px',right:'48px',bottom:'156px',left:'48px'}`) — xyflow's
+  `parsePadding` treats bare numbers as zoom-style fractions, not pixels.
+- **Seed-layout rig:** initial seed positions clear the bottom dock (note 60,80 ·
+  story 480,60 · chat 900,60 · job 60,460); any seed node under the dock overlaps
+  its controls at fit zoom.
+- **Edge-forwarding rig:** custom edge components forward `style`, `markerStart`,
+  `markerEnd` to `BaseEdge` — dropping them silently loses wiki-edge dashes and
+  arrowheads.
+- **Refit rig:** init-time `fitView` runs before card content heights settle —
+  refit after measure (delay ~150ms) or the viewport frames half-empty space.
 **Phase D — EXECUTED VERIFICATION** (command + exit code each):
 `npm install` → `lint` → `typecheck` → `test` → `build`; then browser rung:
 serve (preview or background dev server — never foreground), open 1440×900 +
