@@ -1,0 +1,158 @@
+{
+  "viewport": {
+    "w": 1440,
+    "h": 900
+  },
+  "overflow": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "horizontal": false
+  },
+  "buttons": {
+    "visible": 37,
+    "under44": 27,
+    "small": [
+      {
+        "label": "next scene",
+        "w": 63,
+        "h": 19
+      },
+      {
+        "label": "blocks",
+        "w": 45,
+        "h": 19
+      },
+      {
+        "label": "links",
+        "w": 37,
+        "h": 19
+      },
+      {
+        "label": "Delete Note card \"Astra ",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Accent #6C8CFF",
+        "w": 20,
+        "h": 20
+      },
+      {
+        "label": "Accent #5EEAD4",
+        "w": 20,
+        "h": 20
+      },
+      {
+        "label": "Accent #F472B6",
+        "w": 20,
+        "h": 20
+      },
+      {
+        "label": "Accent #FBBF24",
+        "w": 20,
+        "h": 20
+      },
+      {
+        "label": "Accent #A78BFA",
+        "w": 20,
+        "h": 20
+      },
+      {
+        "label": "Accent #34D399",
+        "w": 20,
+        "h": 20
+      },
+      {
+        "label": "Delete Story chapter car",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Compile connected story",
+        "w": 247,
+        "h": 37
+      },
+      {
+        "label": "Delete Chat scene card \"",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Wallpaper preset: midnig",
+        "w": 37,
+        "h": 27
+      },
+      {
+        "label": "Wallpaper preset: synaps",
+        "w": 37,
+        "h": 27
+      },
+      {
+        "label": "Wallpaper preset: ember",
+        "w": 37,
+        "h": 27
+      },
+      {
+        "label": "Wallpaper preset: forest",
+        "w": 37,
+        "h": 27
+      },
+      {
+        "label": "Wallpaper preset: aurora",
+        "w": 37,
+        "h": 27
+      },
+      {
+        "label": "Wallpaper preset: dusk",
+        "w": 37,
+        "h": 27
+      },
+      {
+        "label": "Upload wallpaper image",
+        "w": 37,
+        "h": 27
+      },
+      {
+        "label": "Add speaker",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Send message",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Delete Job card card \"Wo",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Remove task \"Map the mem",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Remove task \"Name the ar",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Remove task \"Design the ",
+        "w": 37,
+        "h": 37
+      },
+      {
+        "label": "Add task",
+        "w": 37,
+        "h": 37
+      }
+    ]
+  },
+  "swatch": {
+    "w": 20,
+    "h": 20
+  },
+  "bodyBg": "rgb(10, 14, 20)",
+  "nodeCount": 4
+}

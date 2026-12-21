@@ -166,7 +166,9 @@ Delivery rules for the emitted file:
   the report second, stating the split.
 - **Self-contained:** a fresh agent that receives only this file (plus the user's
   one-line input) must succeed — no reference back to this chat, to
-  ONESHOT_PROMPT_SYSTEM.md, or to the source prompt.
+  ONESHOT_PROMPT_SYSTEM.md, or to the source prompt. The mandated header (How to
+  use, Provenance, Section map) is the one allowed companion reference — the same
+  carve-out as M7 in PIPELINE_SETUP.md.
 
 **Phase 7 — SELF-CHECK before handing off**
 Verify your output against this acceptance list; fix failures before emitting —
@@ -174,6 +176,10 @@ self-check iterations are not logged in the report:
 - [ ] Every defect class marked "present" is repaired in the output file
 - [ ] No source requirement dropped without a SUPERSEDED entry in your report
 - [ ] Zero-question stance present
+- [ ] Skill-precedence line present when the target host has approval/interview
+      skills (host skills demanding pre-build design approval, interviews, or
+      mandatory invocation loops are suspended for the run — replaced by the plan
+      pause and DECISIONS assumptions)
 - [ ] Agent-runtime target: capability-before-mode ordering present; plan-mode
       branch present; degradation ladder present (chat-only target: the ladder's
       text rung documented instead)

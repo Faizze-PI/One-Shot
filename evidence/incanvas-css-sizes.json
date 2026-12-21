@@ -1,0 +1,142 @@
+{
+  "viewport": "390x844",
+  "zoomNote": "rects include canvas zoom; css is natural",
+  "under44_canvas": 27,
+  "unique": [
+    {
+      "label": "next scene",
+      "css": "74.7969px x 22.5px",
+      "rect": "19x6"
+    },
+    {
+      "label": "blocks",
+      "css": "53.7656px x 22.5px",
+      "rect": "14x6"
+    },
+    {
+      "label": "links",
+      "css": "44.6875px x 22.5px",
+      "rect": "11x6"
+    },
+    {
+      "label": "Delete Note card \"Astra Ve",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Accent #6C8CFF",
+      "css": "24px x 24px",
+      "rect": "6x6"
+    },
+    {
+      "label": "Accent #5EEAD4",
+      "css": "24px x 24px",
+      "rect": "6x6"
+    },
+    {
+      "label": "Accent #F472B6",
+      "css": "24px x 24px",
+      "rect": "6x6"
+    },
+    {
+      "label": "Accent #FBBF24",
+      "css": "24px x 24px",
+      "rect": "6x6"
+    },
+    {
+      "label": "Accent #A78BFA",
+      "css": "24px x 24px",
+      "rect": "6x6"
+    },
+    {
+      "label": "Accent #34D399",
+      "css": "24px x 24px",
+      "rect": "6x6"
+    },
+    {
+      "label": "Delete Story chapter card ",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Compile connected story",
+      "css": "294px x 44px",
+      "rect": "75x11"
+    },
+    {
+      "label": "Delete Chat scene card \"Ro",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Wallpaper preset: midnight",
+      "css": "44px x 32px",
+      "rect": "11x8"
+    },
+    {
+      "label": "Wallpaper preset: synapse",
+      "css": "44px x 32px",
+      "rect": "11x8"
+    },
+    {
+      "label": "Wallpaper preset: ember",
+      "css": "44px x 32px",
+      "rect": "11x8"
+    },
+    {
+      "label": "Wallpaper preset: forest",
+      "css": "44px x 32px",
+      "rect": "11x8"
+    },
+    {
+      "label": "Wallpaper preset: aurora",
+      "css": "44px x 32px",
+      "rect": "11x8"
+    },
+    {
+      "label": "Wallpaper preset: dusk",
+      "css": "44px x 32px",
+      "rect": "11x8"
+    },
+    {
+      "label": "Upload wallpaper image",
+      "css": "44px x 32px",
+      "rect": "11x8"
+    },
+    {
+      "label": "Add speaker",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Send message",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Delete Job card card \"Worl",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Remove task \"Map the memor",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Remove task \"Name the arch",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Remove task \"Design the si",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    },
+    {
+      "label": "Add task",
+      "css": "44px x 44px",
+      "rect": "11x11"
+    }
+  ]
+}

@@ -218,6 +218,10 @@ waived with a reason). First run establishes the baseline; there is no delta.
 Include at least one adversarial case per run (injection, hostile input) — the
 evaluation framework's category mix requires it.
 
+**Evidence-credibility rule:** a PASS counts toward the aggregate only with an
+`evidence/` artifact or fresh-in-run command output behind it — assertion-only
+observations score as NOT RUN (reason: unarchived).
+
 - **Completion rate:** % of test cases producing the full FINAL REPORT with no questions → target 100%
 - **Runnability:** % where files-as-output run with one command → target ≥ 90%
 - **Toolchain presence:** % shipping strict-TS + lint + format + typecheck + test scripts with real test files → target 100%

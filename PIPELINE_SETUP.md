@@ -177,7 +177,7 @@ succeed on file + one line alone.
 | M4 | Contradictions / dead rules / vague verbs found in S6 | 0 |
 | M5 | Interview questions (if any) | ≤5, one round, all material |
 | M6 | Source requirements dropped without SUPERSEDED entry | 0 |
-| M7 | Self-containment: references to this chat or companion files in emitted .md | 0 |
+| M7 | Self-containment: references to this chat or companion files in the emitted .md body (mandated header lines — How to use, Provenance, Section map — excluded) | 0 |
 | M8 | Fence integrity: wrapper longer than any inner fence | yes |
 
 If any metric fails after ≤3 repair rounds: ship nothing; report the failing

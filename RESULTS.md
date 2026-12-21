@@ -44,14 +44,14 @@ delta line.
 
 | # | Result | Notes |
 |---|---|---|
-| A4 (browser available) | **PASS** | Screenshots at 1440×900 (`evidence/canvas-1440.png`) + 390×844 (`evidence/canvas-390.png`); console-error count = 0 recorded on both viewports; viewport observations in VERIFY below |
+| A4 (browser available) | **PASS** | Screenshots at 1440×900 (`evidence/canvas-1440.png`) + 390×844 (`evidence/canvas-390.png`); console transcripts archived — `evidence/console-1440.txt` + `evidence/console-390.txt`, each `Total messages: 0 (Errors: 0, Warnings: 0)`; viewport observations in VERIFY below |
 | A1, A2, A3, A5, A6, A7 | NOT RUN | Different host configurations (plan mode, pre-seeded repo, file-only, subagents, text-only); baseline exercised the full-protocol rung only |
 
 **Entry-point table:**
 
 | # | Result | Notes |
 |---|---|---|
-| E4 (emitted .md → fresh agent round-trip) | **PASS** | `SynapseCanvas-ONESHOT.md` fed to a fresh OpenCode session with one idea: zero questions, Phases A–E executed, FINAL REPORT + VERIFY evidence rows produced |
+| E4 (emitted .md → fresh agent round-trip) | **PASS** | `SynapseCanvas-ONESHOT.md` fed to a fresh OpenCode session with one idea: zero questions, Phases A–E executed, FINAL REPORT + VERIFY evidence rows produced; transcript not archived (in-run observation, pre-A1) — must be re-archived under the fresh-evidence law before any version claim above v1.0 |
 | E5 (self-containment scan) | **PASS** | How-to + Provenance + Section map present at top (lines 3–14); wrapper fence 4 > all inner fences 3 (programmatic scan); zero references to chat/system files |
 | E1, E2, E3 (meta-prompt cases) | NOT RUN | Forge/pipeline cases; the forge for this artifact was executed during development and is documented in the artifact's Provenance header, but not scored as a baseline test case |
 
@@ -65,7 +65,9 @@ delta line.
 ### VERIFY — build attempt log (SynapseCanvas baseline)
 
 Fixes were applied only after root-cause diagnosis; each attempt records exact
-exit codes (`typecheck / lint / test / build`).
+exit codes (`typecheck / lint / test / build`). AT1–AT7 are the run's in-memory
+record (raw per-attempt logs were never archived — pre-A1); AT8 is the first
+attempt with a full archived log (`evidence/p0-attempt-log.txt`).
 
 | AT | Exit codes | Root cause → fix |
 |---|---|---|
@@ -76,23 +78,35 @@ exit codes (`typecheck / lint / test / build`).
 | 5 | `0 / 0 / 0 (28/28) / 0` | Seed repositioned (job card overlapped bottom dock) + `fitViewOptions` |
 | 6 | `0 / 0 / not run / 0` | `fitView` ran before card content heights settled → `InitialFit` delayed refit (150 ms); xyflow `parsePadding` treats bare numbers as zoom-style → explicit px padding strings `{top:'32px',right:'48px',bottom:'156px',left:'48px'}` |
 | 7 | `0 / 0 / 0 (28/28) / 0` | xyflow zoom controls measured 26×26 (< 44 px touch target) → `.react-flow__controls-button { width/height: 44px }` |
+| 8 | `0 / 0 / 0 (28/28) / 0` | P0 re-verification (fresh run; no source changes since AT7); full output archived at `evidence/p0-attempt-log.txt` — bundle hash unchanged (`index-BPXsp-pr.js`), so baseline screenshots still match the served build |
 
 ### Browser verification rung (Phase D)
 
 **Desktop 1440×900** — evidence `evidence/canvas-1440.png`
 
-- Console: **0 errors, 0 warnings**
+- Console: **0 errors, 0 warnings** — transcript archived: `evidence/console-1440.txt`
+  (`Total messages: 0 (Errors: 0, Warnings: 0)`), captured on the AT8 build in
+  pristine seed state
 - Layout: `outOfView=[]`, node overlaps `[]`, dock overlaps `[]` (job bottom 744 < dock top 770), fit scale 0.839
 - Edge labels: `next scene`, `blocks`, `links` — all three confirmed present in the PNG by pixel probes of their DOM rectangles (93–96% non-background fill vs 0% control)
-- Touch targets: 10/10 visible controls ≥ 44 px
+- Touch targets: 10/10 UI controls ≥ 44 px — 7 dock buttons + 3 xyflow zoom/fit
+  controls, all exactly 44 px (split archived: `evidence/chrome-vs-canvas-1440.json`);
+  the other 27 visible buttons are in-canvas content controls that render
+  zoom-scaled — CSS naturals mostly 44×44, with genuinely sub-44 elements logged
+  as v1.1 candidate (e) (`evidence/incanvas-css-sizes.json`)
 - Computed styles vs DESIGN.md: bg `rgb(10,14,20)` = `#0A0E14` ✓ · text `rgb(232,238,247)` = `#E8EEF7` ✓ · node surface `rgb(17,23,34)` = `#111722` ✓ · radius `10px` = `--radius-md` ✓
 
 **Mobile 390×844** — evidence `evidence/canvas-390.png`
 
-- Console: **0 errors, 0 warnings**
-- No horizontal overflow (`scrollWidth 390 = clientWidth 390`)
+- Console: **0 errors, 0 warnings** — transcript archived: `evidence/console-390.txt`
+  (`Total messages: 0 (Errors: 0, Warnings: 0)`)
+- No horizontal overflow (`scrollWidth 390 = clientWidth 390`) — archived in
+  `evidence/browser-390.json`
 - All nodes in view after `InitialFit`; edge labels intact
-- Touch targets: 10/10 chrome controls ≥ 44 px (in-canvas controls are 44×44 natural; they scale with canvas zoom, as is inherent to canvas UIs)
+- Touch targets: 10/10 chrome controls ≥ 44 px — same 7 dock + 3 zoom controls,
+  all exactly 44 px at 390×844 (archived: `evidence/chrome-vs-canvas-390.json`);
+  in-canvas content controls scale with canvas zoom (rects 6–19 px at fit zoom),
+  as is inherent to canvas UIs; CSS naturals in `evidence/incanvas-css-sizes.json`
 - Token spot-check identical to desktop ✓
 
 **Functional checks**
@@ -106,10 +120,14 @@ exit codes (`typecheck / lint / test / build`).
 | Export → delete → reload → Import round-trip | **PASS** — export captured valid v1 JSON (5 nodes/4 edges, 4776 B, `evidence/roundtrip-export.json`); destructive state persisted across reload (4/3); import restored 5/4 with all titles, no error alert |
 | Delete with confirm dialog | **PASS** — native `Delete "…"? This cannot be undone.` guard shown and honored |
 
+All rows above are in-run observations with no archived transcript (pre-A1);
+under the evidence-credibility rule they are assertion-only and must be
+re-archived in the v1.1 run before any version claim above v1.0.
+
 ### Defects the live run found → feedback into the system
 
 1. **Patched into the artifact mid-run (real spec gap):** `SynapseCanvas-ONESHOT.md` Phase C now mandates `import '@xyflow/react/dist/style.css'` **before** the app stylesheet. Without it, xyflow nodes render `position: static` at full width and `fitView` measures garbage. The final build (AT7) includes this patch.
-2. **Candidate v1.1 amendments (observed, not yet patched):** (a) `fitViewOptions` padding must use explicit px strings — xyflow's `parsePadding` interprets bare numbers as zoom-style fractions; (b) seed layout must clear the bottom dock (seed positions: note 60,80 · story 480,60 · chat 900,60 · job 60,460); (c) custom edge components must forward `style`/`markerStart`/`markerEnd` to `BaseEdge`; (d) a delayed post-measure `fitView` refit is needed because init-time fit runs before card content heights settle.
+2. **Candidate v1.1 amendments (observed, not yet patched):** (a) `fitViewOptions` padding must use explicit px strings — xyflow's `parsePadding` interprets bare numbers as zoom-style fractions; (b) seed layout must clear the bottom dock (seed positions: note 60,80 · story 480,60 · chat 900,60 · job 60,460); (c) custom edge components must forward `style`/`markerStart`/`markerEnd` to `BaseEdge`; (d) a delayed post-measure `fitView` refit is needed because init-time fit runs before card content heights settle; (e) genuinely sub-44 CSS touch naturals inside the canvas — `.synapse-swatch` 24×24, wallpaper presets 44×32, edge labels 22.5 px high (archived `evidence/incanvas-css-sizes.json`) — raise to 44 px or document a canvas-tool exception in the artifact's Phase D assertion wording.
 
 ### Evidence index
 
@@ -119,6 +137,11 @@ exit codes (`typecheck / lint / test / build`).
 | `evidence/canvas-390.png` | Mobile viewport, final bundle (SHA-256 `6FD03B85…`, 44 289 B) |
 | `evidence/roundtrip-export.json` | Export payload used for the export→import round-trip (5 nodes / 4 edges / v1) |
 | `evidence/hostile-import.json` | Adversarial case B input |
+| `evidence/p0-attempt-log.txt` | AT8 toolchain re-verification — full command output + exit codes (0/0/0/0, 28/28) |
+| `evidence/console-1440.txt` / `evidence/console-390.txt` | Console transcripts at both viewports — `Total messages: 0 (Errors: 0, Warnings: 0)` each |
+| `evidence/browser-1440.json` / `evidence/browser-390.json` | Fresh overflow + button metrics per viewport |
+| `evidence/chrome-vs-canvas-1440.json` / `evidence/chrome-vs-canvas-390.json` | Button split — 7 dock + 3 zoom controls all 44 px; 27 in-canvas content controls under 44 |
+| `evidence/incanvas-css-sizes.json` | CSS natural sizes of sub-44 in-canvas controls (swatch 24×24, presets 44×32, edge labels 22.5) |
 
 **Evidence certification note:** during the run the Playwright MCP read path
 served stale cached images, making screenshots appear inconsistent with the
@@ -131,5 +154,5 @@ The screenshot pipeline itself was validated as live by controlled DOM mutations
 ### Delta
 
 - **Baseline:** first run for v1.0 — no previous results to diff against.
-- **Score history:** 74.5 → 78.5 (review at commit `7303212`) → this run closes the standing "live run + RESULTS.md" gap; re-score requested.
+- **Score history:** 74.5 → 78.5 (review at `7303212`) → live run + RESULTS (`3e8bb7f`) → reviewer scored 80.5 → P0 fix round (MUST-FIX 1–4 + A1/A5) landed with archived evidence (AT8 log, console transcripts, touch-target split); re-score requested.
 - **Regressions:** none (no prior run to regress from).

@@ -1,0 +1,71 @@
+{
+  "viewport": {
+    "w": 1440,
+    "h": 900
+  },
+  "chrome": {
+    "total": 7,
+    "under44": 0,
+    "buttons": [
+      {
+        "label": "Export",
+        "chrome": true,
+        "w": 87,
+        "h": 44,
+        "under44": false
+      },
+      {
+        "label": "Import",
+        "chrome": true,
+        "w": 89,
+        "h": 44,
+        "under44": false
+      },
+      {
+        "label": "Note",
+        "chrome": true,
+        "w": 77,
+        "h": 44,
+        "under44": false
+      },
+      {
+        "label": "Chat scene",
+        "chrome": true,
+        "w": 112,
+        "h": 44,
+        "under44": false
+      },
+      {
+        "label": "Story chapter",
+        "chrome": true,
+        "w": 127,
+        "h": 44,
+        "under44": false
+      },
+      {
+        "label": "Job card",
+        "chrome": true,
+        "w": 98,
+        "h": 44,
+        "under44": false
+      },
+      {
+        "label": "Compile story",
+        "chrome": true,
+        "w": 130,
+        "h": 44,
+        "under44": false
+      }
+    ]
+  },
+  "canvas": {
+    "total": 30,
+    "under44": 27
+  },
+  "swatch": {
+    "rect": "20x20",
+    "css": "24pxx24px",
+    "transform": "none",
+    "parent": "synapse-swatches"
+  }
+}
