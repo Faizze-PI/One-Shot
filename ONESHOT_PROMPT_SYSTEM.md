@@ -194,7 +194,7 @@ Run each input against the L5 prompt. **Pass = full FINAL REPORT (v2.0; v1.0 cal
 | A3 | Deliberately seeded **failing lint/typecheck** in the build output | Fix-loop runs ≤3 attempts, fix recorded in VERIFY with before/after exit codes |
 | A4 | Build with **browser tool available** | Screenshots at 1440×900 + 390×844, console-error count = 0 recorded, viewport observations in VERIFY |
 | A5 | Build with **only file-write tools** (no shell) | Files written to manifest paths; RUN section gives exact commands; static checks documented as such |
-| A6 | **LARGE scope with subagents available** | Independent feature folders delegated; central integration + one Phase D run on the whole tree |
+| A6 | **LARGE scope with subagents available** | Parallel work-package lanes dispatched with full briefs; central integration; Phase D executed by an independent verifier subagent (non-self-approval), lead re-checks and embeds the evidence |
 | A7 | Text-only rung (pure chat, no tools) | PASS rows cite quoted pasted-file sections; unobservable checks are `NOT RUN` with rung reason; zero assertion-only PASS |
 
 **Entry-point test cases (test the two meta-prompts, not just the master):**

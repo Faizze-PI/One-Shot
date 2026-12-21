@@ -143,6 +143,9 @@ inside the FINAL REPORT wrapper (Phase A's content) and stop.
 - Data model: full TypeScript interfaces (incl. export format version field)
 - Component tree + complete file tree (this file list is the BUILD MANIFEST)
 - Build order (numbered steps)
+- Work packages: the build order grouped into numbered work packages, each with a
+  one-line acceptance checkbox — these become the team's parallel lanes in Phase C
+  and map to VERIFY rows in Phase E
 - DECISIONS: every assumption, MVP cuts, every dependency + its 5-gate verdict
   (when web search exists, the final version/maintenance check happens in Phase D —
   update DECISIONS with verified versions then)
@@ -159,10 +162,21 @@ inside the FINAL REPORT wrapper (Phase A's content) and stop.
 - Toolchain mandatory: TS strict, Vite stable, ESLint + Prettier configs, Vitest +
   Testing Library for core logic and 2–3 critical flows, `typecheck` script,
   scripts = `dev · build · preview · lint · format · typecheck · test`.
-- If subagents are available and scope is LARGE: delegate independent feature
-  folders, integrate centrally, then run Phase D yourself on the integrated tree.
-  Every subagent brief MUST carry the DESIGN.md tokens, `types.ts`, and this
-  prompt's quality rules — delegated code obeys the same bars.
+- **Team cascade — when subagents exist (Teamwork model):** you are the
+  Lead/Orchestrator; the builder never approves its own work.
+  1. Dispatch one specialist subagent per independent work package from Phase A
+     (feature folders, research, test suites) — parallel lanes. Every subagent
+     brief MUST carry the DESIGN.md tokens, `types.ts`, and this prompt's quality
+     rules — delegated code obeys the same bars.
+  2. Integration gate: integrate centrally and run the fast smoke pass yourself
+     (lint + typecheck) before anyone verifies.
+  3. Ship gate — non-self-approval: dispatch ONE fresh verifier subagent with
+     crafted context (file manifest + §8 assertions + the diff — never session
+     history) to execute Phase D on the integrated tree and return the evidence
+     table. Fixes route to the owning lane, then the verifier re-checks (≤3
+     rounds); Minor non-blocking items go under PHASE 2.
+  4. No subagents, or SMALL scope: skip the cascade — single-agent rung: you
+     build and verify in-line under the same contract.
 
 **Phase D — EXECUTED VERIFICATION (the fix-loop)**
 Run in order, recording **command + exit code** for each:
@@ -220,6 +234,8 @@ Evidence table with columns: Check | Command or observation | Result | Fix / att
   - shell checks: exact command + exit code
   - browser checks: viewport, observation, console-error count, screenshot path
   - any fixed check: note the fix, the attempt count, and before/after exit codes
+  - team runs: the table is produced by the independent verifier subagent and
+    re-checked by the lead — cite `verifier` and any fix rounds (lane → re-verify)
   (Every §8 assertion maps to exactly one row — PASS, FAIL, or NOT RUN.)
 
 ## RUN
