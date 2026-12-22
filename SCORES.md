@@ -13,7 +13,9 @@ established).
 | 1 | 74.5 | `6738b5d` (initial release) | Review session not recorded. Circumstantial in-repo backing: `6954544` is titled "post-score review round" and lands fixes D1–D7 from that review. | assertion-only |
 | 2 | 78.5 | `7303212` (D9–D12 + nit fixes) | Review session not recorded; the value is recorded in `RESULTS.md` §Delta. | assertion-only |
 | 3 | 80.5 | state after `3e8bb7f` (RESULTS baseline), before the P0 round | Reviewer session `ses_d6648176effe5uKNj97M3VoxIE` — holds the full review, the 80.5 score, and the unified P0/P1/P2 remediation plan executed since. | external-citable |
-| 4 | pending re-score | `0bd81d7` (P0 + teamwork + P1 + P2 rounds landed) | Re-score requested from the session above; no score recorded yet. | — |
+| 4 | pending re-score | `0bd81d7` (P0 + teamwork + P1 + P2 rounds landed) | Re-score requested from the session above; no score recorded yet. Outcome landed as row 5. | — |
+| 5 | 84 | `2533295` (P2 docs closure: red-green proof, git policy, handoff state, AI-speed RUN, provenance tracker) | Reviewer session `ses_d6648176effe5uKNj97M3VoxIE` — full re-score; P0/P1 closure statements; remaining gate for 85–86 priced as the v1.1 run + N13. | external-citable |
+| 6 | 85 | `45ece01` (N13 archived e2e evidence `evidence/e2e-smoke-run.txt` + functional-section upgrade; SynapseCanvas repo `945692b`→`e444da8`) | Same session — re-score; MUST-FIX none; 2 SHOULD-FIX (v1.1 run unsettled; this log stale) both recorded, the second closed by rows 5–6. | external-citable |
 
 ## Rules
 
@@ -30,3 +32,8 @@ established).
 
 - 2026-12-22 — rows 1–3 reconstructed from `RESULTS.md` §Delta and commit
   messages; row 4 opened (re-score requested for `0bd81d7`).
+- 2026-12-22 — row 5 appended: re-score 84 at `2533295` (reviewer session
+  `ses_d6648176effe5uKNj97M3VoxIE`); row 4's requested re-score resolved.
+- 2026-12-22 — row 6 appended: re-score 85 at `45ece01` (same session);
+  MUST-FIX none, 2 SHOULD-FIX (v1.1 run unsettled → results entry pending;
+  this log stale → closed by rows 5–6).
