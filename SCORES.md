@@ -16,7 +16,8 @@ established).
 | 4 | pending re-score | `0bd81d7` (P0 + teamwork + P1 + P2 rounds landed) | Re-score requested from the session above; no score recorded yet. Outcome landed as row 5. | — |
 | 5 | 84 | `2533295` (P2 docs closure: red-green proof, git policy, handoff state, AI-speed RUN, provenance tracker) | Reviewer session `ses_d6648176effe5uKNj97M3VoxIE` — full re-score; P0/P1 closure statements; remaining gate for 85–86 priced as the v1.1 run + N13. | external-citable |
 | 6 | 85 | `45ece01` (N13 archived e2e evidence `evidence/e2e-smoke-run.txt` + functional-section upgrade; SynapseCanvas repo `945692b`→`e444da8`) | Same session — re-score; MUST-FIX none; 2 SHOULD-FIX (v1.1 run unsettled; this log stale) both recorded, the second closed by rows 5–6. | external-citable |
-| 7 | pending re-score | `5b9c673` (v1.1 run: RESULTS entry for input #9 + E1/E3/E4, all v11 evidence archived, baseline E4 preconditions closed; preceded by `b991ae2` SCORES rows 5–6) | Re-score requested from the session above for the 85–86 band; no score recorded yet. | — |
+| 7 | pending re-score | `5b9c673` (v1.1 run: RESULTS entry for input #9 + E1/E3/E4, all v11 evidence archived, baseline E4 preconditions closed; preceded by `b991ae2` SCORES rows 5–6) | Re-score requested from the session above for the 85–86 band; no score recorded yet. Outcome landed as row 8. | — |
+| 8 | 86 | `73270b8` (row 7 opened; scored state = `5b9c673` v1.1 entry + `b991ae2` SCORES catch-up — HEAD differs only by the SCORES append itself) | Reviewer session `ses_d6648176effe5uKNj97M3VoxIE` — re-score; MUST-FIX none; both priced gates closed (v1.1 run archived, log caught up); 1 SHOULD-FIX (broken `audit-injection-network.txt` pointer) + 2 nice-to-haves (index rows, full SHA) cleared post-score in the evidence-hygiene commit. | external-citable |
 
 ## Rules
 
@@ -40,3 +41,7 @@ established).
   this log stale → closed by rows 5–6).
 - 2026-12-22 — row 7 opened (re-score requested for `5b9c673`, the settled
   v1.1 run entry).
+- 2026-12-22 — row 8 appended: re-score **86** at `73270b8` (same session);
+  MUST-FIX none; both 85–86 gates closed; row 7's requested re-score resolved.
+  Post-score evidence hygiene (injection-audit pointer, v1.1 index rows, full
+  SHA-256) cleared alongside this row.
