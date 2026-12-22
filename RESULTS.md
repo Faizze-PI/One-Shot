@@ -134,8 +134,8 @@ re-archived in the v1.1 run before any version claim above v1.0.
 
 | File | What it proves |
 |---|---|
-| `evidence/canvas-1440.png` | Desktop viewport, final bundle, pristine seed state (SHA-256 `F45DF80C…`, 117 674 B) |
-| `evidence/canvas-390.png` | Mobile viewport, final bundle (SHA-256 `6FD03B85…`, 44 289 B) |
+| `evidence/canvas-1440.png` | Desktop viewport, final bundle, pristine seed state (SHA-256 `F45DF80C220E1B1BB9D9D1D58A50C3818A6D71D2E2617E2E9F5023820AC68572`, 117 674 B) |
+| `evidence/canvas-390.png` | Mobile viewport, final bundle (SHA-256 `6FD03B8521E0E07AEB2FCCE6701CD48961ED62E8911D4CF75C96749F336EA863`, 44 289 B) |
 | `evidence/roundtrip-export.json` | Export payload used for the export→import round-trip (5 nodes / 4 edges / v1) |
 | `evidence/hostile-import.json` | Adversarial case B input |
 | `evidence/p0-attempt-log.txt` | AT8 toolchain re-verification — full command output + exit codes (0/0/0/0, 28/28) |
@@ -143,17 +143,30 @@ re-archived in the v1.1 run before any version claim above v1.0.
 | `evidence/browser-1440.json` / `evidence/browser-390.json` | Fresh overflow + button metrics per viewport |
 | `evidence/chrome-vs-canvas-1440.json` / `evidence/chrome-vs-canvas-390.json` | Button split — 7 dock + 3 zoom controls all 44 px; 27 in-canvas content controls under 44 |
 | `evidence/incanvas-css-sizes.json` | CSS natural sizes of sub-44 in-canvas controls (swatch 24×24, presets 44×32, edge labels 22.5) |
+| `evidence/pixel-probe.ps1` | Archived certification tool — stray-pixel scan, zone probes, rectangle fill ratios, SHA-256 (pwsh 7, no dependencies) |
+| `evidence/pixel-probe-baseline.json` | Probe report for the two baseline shots — 0 magenta / 0 green pixels each, zone samples, full SHA-256 |
+| `evidence/marker-visible.png` | Screenshot-pipeline certification, state A — controlled DOM mutation (120×120 magenta marker) present |
+| `evidence/marker-hidden.png` | Screenshot-pipeline certification, state B — marker removed; byte-identical to `canvas-1440.png` |
+| `evidence/pixel-probe-marker.json` | Probe report for the certification pair — 14 400 magenta px (visible) vs 0 (hidden) + full SHA-256 |
 
 **Evidence certification note:** during the run the Playwright MCP read path
 served stale cached images, making screenshots appear inconsistent with the
 live DOM. All screenshot claims above were therefore certified by direct pixel
-sampling of the files on disk (zone color probes, stray-pixel scans for the
-diagnostic markers — 0 magenta / 0 green pixels, label-rectangle fill ratios).
-The screenshot pipeline itself was validated as live by controlled DOM mutations
-(marker visible → hash `6A9E84CF…`, marker hidden → `A5072736…`).
+sampling of the files on disk with the archived `evidence/pixel-probe.ps1` (zone
+color probes, stray-pixel scans for the diagnostic markers — 0 magenta / 0 green
+pixels on both baseline shots, label-rectangle fill ratios; raw reports:
+`evidence/pixel-probe-baseline.json`). The screenshot pipeline itself was
+validated as live by a controlled DOM mutation — re-certified 2026-12-22 with
+both states archived: marker visible → `evidence/marker-visible.png`, SHA-256
+`02A2F554771A165BCCDD65B3C419FC8EB44C2C6AB2A9CA1B1BB06CD40FA81952`
+(14 400 magenta pixels — exactly the 120×120 marker, zero strays); marker
+hidden → `evidence/marker-hidden.png`, SHA-256
+`F45DF80C220E1B1BB9D9D1D58A50C3818A6D71D2E2617E2E9F5023820AC68572`
+(0 magenta, byte-identical to `canvas-1440.png`); report:
+`evidence/pixel-probe-marker.json`.
 
 ### Delta
 
 - **Baseline:** first run for v1.0 — no previous results to diff against.
-- **Score history:** 74.5 → 78.5 (review at `7303212`) → live run + RESULTS (`3e8bb7f`) → reviewer scored 80.5 → P0 fix round (MUST-FIX 1–4 + A1/A5) landed with archived evidence (AT8 log, console transcripts, touch-target split); re-score requested.
+- **Score history:** tracked with per-entry provenance in `SCORES.md` (74.5 → 78.5 → 80.5 → P0+P1+P2 fix rounds landed; re-score requested).
 - **Regressions:** none (no prior run to regress from).

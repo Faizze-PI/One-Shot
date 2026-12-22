@@ -1,0 +1,76 @@
+{
+  "tool": "pixel-probe.ps1",
+  "generated": "2026-12-22T16:46:55.2150621+05:30",
+  "tolerance": 8,
+  "files": [
+    {
+      "path": "C:\\Users\\Faizze-PI\\oneshot-prompt-system\\evidence\\canvas-1440.png",
+      "bytes": 117674,
+      "sha256": "F45DF80C220E1B1BB9D9D1D58A50C3818A6D71D2E2617E2E9F5023820AC68572",
+      "markers": {
+        "rgb(255,0,255)": 0,
+        "rgb(0,255,0)": 0
+      },
+      "zones": [
+        {
+          "at": [
+            5,
+            5
+          ],
+          "rgba": [
+            "16",
+            "22",
+            "32",
+            "255"
+          ]
+        },
+        {
+          "at": [
+            720,
+            450
+          ],
+          "rgba": [
+            "10",
+            "14",
+            "20",
+            "255"
+          ]
+        }
+      ],
+      "rects": []
+    },
+    {
+      "path": "C:\\Users\\Faizze-PI\\oneshot-prompt-system\\evidence\\canvas-390.png",
+      "bytes": 44289,
+      "sha256": "6FD03B8521E0E07AEB2FCCE6701CD48961ED62E8911D4CF75C96749F336EA863",
+      "markers": {
+        "rgb(255,0,255)": 0,
+        "rgb(0,255,0)": 0
+      },
+      "zones": [
+        {
+          "at": [
+            5,
+            5
+          ],
+          "rgba": [
+            "16",
+            "22",
+            "32",
+            "255"
+          ]
+        },
+        {
+          "at": [
+            720,
+            450
+          ],
+          "rgba": [
+            "out-of-bounds"
+          ]
+        }
+      ],
+      "rects": []
+    }
+  ]
+}

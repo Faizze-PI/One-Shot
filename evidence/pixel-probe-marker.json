@@ -1,0 +1,29 @@
+{
+  "tool": "pixel-probe.ps1",
+  "generated": "2026-12-22T16:48:38.6701248+05:30",
+  "tolerance": 8,
+  "files": [
+    {
+      "path": "C:\\Users\\Faizze-PI\\oneshot-prompt-system\\evidence\\marker-visible.png",
+      "bytes": 117783,
+      "sha256": "02A2F554771A165BCCDD65B3C419FC8EB44C2C6AB2A9CA1B1BB06CD40FA81952",
+      "markers": {
+        "rgb(255,0,255)": 14400,
+        "rgb(0,255,0)": 0
+      },
+      "zones": [],
+      "rects": []
+    },
+    {
+      "path": "C:\\Users\\Faizze-PI\\oneshot-prompt-system\\evidence\\marker-hidden.png",
+      "bytes": 117674,
+      "sha256": "F45DF80C220E1B1BB9D9D1D58A50C3818A6D71D2E2617E2E9F5023820AC68572",
+      "markers": {
+        "rgb(255,0,255)": 0,
+        "rgb(0,255,0)": 0
+      },
+      "zones": [],
+      "rects": []
+    }
+  ]
+}

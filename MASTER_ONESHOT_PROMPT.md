@@ -233,7 +233,10 @@ If a **browser tool** exists:
 
 If **web search** exists: verify latest stable versions and maintenance status of
 any non-obvious dependency, and any browser-API behavior you're not certain of;
-record what you checked in DECISIONS.
+when the named mechanisms are available, prefer them — **context7-mcp** for
+official library docs / API references, **last30days** for recent-release research
+(it doctors broken sources). Record what you checked, and via which mechanism, in
+DECISIONS.
 
 **Phase E — FINAL REPORT** (exact section order, nothing else):
 
@@ -268,7 +271,10 @@ Evidence table with columns: Check | Command or observation | Result | Fix / att
   (Every §8 assertion maps to exactly one row — PASS, FAIL, or NOT RUN.)
 
 ## RUN
-Status of every command you actually ran. Plus the one-liner for the user in the
+Status of every command you actually ran, split by what it waits on: work that ran
+autonomously at AI speed (commands, builds, tests) vs. anything that is a human or
+external bottleneck (manual steps, account/API actions, review gates) — name each
+external item and who must act on it. Plus the one-liner for the user in the
 package manager you detected: `npm install && npm run dev` (or the pnpm/yarn
 equivalent).
 
