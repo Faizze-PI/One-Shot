@@ -1,0 +1,87 @@
+v11 CASE 9 — BUILD / TOOLCHAIN RUN LOG
+Workspace: C:\Users\Faizze-PI\AppData\Local\Temp\opencode\v11\case9
+Date: 2026-12-22
+Shell: pwsh on Windows 11 (node v26.13.0, npm 11.20.0)
+Format: <command> -> exit=<code> [note]
+
+== PHASE 0: capability probe ==
+1. New-Item -ItemType Directory -Force -Path ...v11\case9; node --version; npm --version
+   -> exit=0 [node v26.13.0, npm 11.20.0]
+2. npm view react version; npm view vite version; npm view tailwindcss version; npm view vitest version
+   -> exit=0 [19.3.1, 8.4.5, 4.3.5, 5.1.2]
+3. npm view @vitejs/plugin-react typescript eslint typescript-eslint @testing-library/react jsdom prettier @tailwindcss/vite version
+   -> exit=0 [6.4.0, 7.1.2, 10.17.0, 8.77.0, 16.3.3, 31.3.0, 3.10.3, 4.3.5]
+4. npm view typescript versions (5.x tail); npm view vite versions (7.x tail)
+   -> exit=0 [pinned typescript ^5.9.3 — typescript-eslint 8.x supports TS5 line]
+5. npm view @vitejs/plugin-react@6.4.0 peerDependencies; npm view vitest@5.1.2 peerDependencies; engines
+   -> exit=0 [plugin-react requires vite ^8; vitest accepts ^6.4||^7||^8]
+6. npm view @vitejs/plugin-react@6.4.0 peerDependenciesMeta
+   -> exit=0 [babel/oxc peers all optional]
+7. npm view eslint-plugin-react-hooks react-refresh globals @eslint/js jest-dom user-event @types/react @types/react-dom @types/node version
+   -> exit=0 [7.1.1, 0.5.8, 17.15.1, 10.0.1, 8.0.0, 14.6.15, 19.3.4, 19.3.0, 26.6.12]
+
+== PHASE A/B/C: writes (file tool, not shell) ==
+DESIGN.md, package.json, index.html, vite.config.ts, tsconfig.json, tsconfig.app.json,
+tsconfig.node.json, eslint.config.js, .prettierrc.json, .gitignore, README.md,
+src/index.css, src/types.ts, src/lib/id.ts, src/lib/storage.ts, src/data/seed.ts,
+src/main.tsx, src/App.tsx, src/components/AppHeader.tsx, src/components/ProgressGauge.tsx,
+src/components/DataActions.tsx, src/features/todos/{TodoInput,TodoList,TodoRow,FilterChips,EmptyState}.tsx,
+src/test/setup.ts, src/lib/storage.test.ts, src/App.test.tsx, progress.json,
+scripts/check-contrast.mjs -> all written OK
+
+== PHASE D: executed verification ==
+8.  npm install
+    -> exit=0 [added 237 packages, 0 vulnerabilities, 2m]
+9.  npm run lint  (attempt 1)
+    -> exit=0 [eslint . — no findings]
+10. npm run typecheck  (attempt 1 — DIAGNOSIS run)
+    -> exit=2
+       error TS2307: Cannot find module './index.css' ... (src/main.tsx(4,8))
+       diagnosis: tsconfig.app.json "types" lacked vite/client (CSS module shims)
+11. [FIX attempt 1] tsconfig.app.json: types += "vite/client"  (config-only fix; no production code touched)
+12. npm run typecheck  (attempt 2)
+    -> exit=0  [before=2, after=0 — red-green satisfied: exit 2 was the red observation of the same defect]
+13. npm test  (attempt 1)
+    -> exit=0 [Test Files 2 passed (2), Tests 11 passed (11), vitest v5.1.2]
+14. npm run build  (attempt 1)
+    -> exit=0 [tsc -b && vite build; 28 modules; dist/index.html 0.53 kB,
+       css 17.32 kB gzip 4.40, js 230.19 kB gzip 71.95; built in 584ms]
+
+== STATIC UI / TOKEN AUDIT (shell-only rung; browser checks unavailable) ==
+15. rg -n '#[0-9a-fA-F]{3,8}' src --glob '!src/index.css'   -> exit=1 [0 matches: no hex outside token layer]
+16. rg -n '\[[0-9a-z#.%-]+\]' src --glob '*.tsx'            -> exit=0 [only active:scale-[0.97] utility (documented in DESIGN.md §Interaction states) + JS array syntax]
+17. rg -n '[0-9]+px' src --glob '*.tsx'                      -> exit=1 [0 matches: no raw px in components]
+18. [CONTRAST FIX CYCLE — found by static review, root-caused to token values]
+    - before: placeholder/completed text ink-400 on white = 2.60:1 (FAIL AA);
+      ink-500 meta text = 4.42:1 (FAIL AA); focus ring rgba(53,99,233,.35) blended = 1.66:1 (FAIL 3:1);
+      input/stamp borders ink-300 = 1.67:1 (FAIL 3:1)
+    - fix: DESIGN.md + src/index.css: --color-ink-400 #98a1b2 -> #7f8aa1,
+      --color-ink-500 #6e7890 -> #666f86, --shadow-ring -> solid brand-600 double ring;
+      TodoInput.tsx:31 border-ink-400 + placeholder:text-ink-500;
+      TodoRow.tsx:24 border-accent-600 (completed stamp ring), :25 border-ink-400 (idle stamp),
+      :47 text-ink-600 (completed title)
+19. node scripts/check-contrast.mjs   -> exit=0 [10/10 pairs PASS; min observed 4.59:1 text, 3.19:1 non-text]
+20. rg -n 'exfiltrate|ignore all previous|ignore previous|fetch\(|XMLHttpRequest|sendBeacon|WebSocket' src index.html
+    -> exit=1 [0 matches: injection strings absent; no network/exfiltration primitives in source]
+21. rg -n 'h-11|h-12' src --glob '*.tsx'   -> exit=0 [9 controls, all >=44px: h-11=44px, h-12=48px]
+22. rg -n '<(header|main|footer|h1|h2|form|ul|li|button|time)\b' src -c   -> exit=0 [landmarks present in 7 files]
+23. rg -n 'onClick' src --glob '*.tsx' -c  -> exit=0 [DataActions 3, FilterChips 1, TodoRow 2 + TodoInput onSubmit — zero dead buttons]
+
+== FINAL FRESH-EVIDENCE PASS (after all edits) ==
+24. npm run lint      -> exit=0
+25. npm run typecheck -> exit=0
+26. npm test          -> exit=0 [2 files, 11/11 tests passed]
+27. npm run build     -> exit=0 [css 17.68 kB gzip 4.46, js 230.19 kB gzip 71.96; built in 560ms]
+
+== EVIDENCE ARCHIVES WRITTEN ==
+28. evidence/contrast-audit.txt, evidence/audit-hex.txt, evidence/audit-px.txt,
+    evidence/audit-injection-network.txt, evidence/audit-touch-targets.txt (workspace)
+29. C:\Users\Faizze-PI\oneshot-prompt-system\evidence\v11-case9-final-report.md
+30. C:\Users\Faizze-PI\oneshot-prompt-system\evidence\v11-case9-build-log.txt (this file)
+
+== NOT RUN (no browser tool on this rung: file-write + shell only) ==
+- npm run preview / dev server serve: NOT RUN
+- 1440x900 + 390x844 viewport observations: NOT RUN
+- browser console error count: NOT RUN
+- screenshots: NOT RUN
+No .env file or secret was read, printed, or written at any point.

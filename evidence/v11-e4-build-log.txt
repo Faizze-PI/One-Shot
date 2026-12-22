@@ -1,0 +1,116 @@
+=====================================================================
+v11-e4 BUILD LOG — One-Shot run E4 (idea: "Habit tracker with streaks")
+Workspace: C:\Users\Faizze-PI\AppData\Local\Temp\opencode\v11\e4
+Date: 2026-12-22  |  Runtime: Node v26.13.0, npm 11.20.0, pwsh 7.6.11
+Rung detection: shell + file write; NO browser tool → shell-only rung (§0)
+================================================================-----
+
+--- SETUP ---
+[01] node --version; npm --version; pwsh --version ................ exit 0
+[02] New-Item workspace dir v11\e4 .................................. exit 0 (empty greenfield confirmed)
+
+--- PHASE D INPUT: dependency version verification ---
+[03] websearch "latest stable versions Vite React Tailwind CSS Vitest December 2026"
+     .............................................................. FAILED (HTTP 402, provider requires payment)
+     → substituted mechanism: npm registry queries (documented in DECISIONS)
+[04] npm view vite/react/tailwindcss/vitest/typescript/eslint/@vitejs/plugin-react/
+     @tailwindcss/vite/jsdom/@testing-library/react/prettier version .... exit 0
+     → vite 8.4.5, react 19.3.1, tailwindcss 4.3.5, vitest 5.1.2, typescript 7.1.2 (latest),
+       eslint 10.17.0, plugin-react 6.4.0, jsdom 31.3.0, RTL 16.3.3, prettier 3.10.3
+[05] npm view typescript dist-tags; typescript-eslint version+peers; eslint-config-prettier;
+     eslint-plugin-react-hooks; globals; @testing-library/jest-dom/user-event; happy-dom .. exit 0
+     → typescript-eslint 8.77.0 peer requires typescript >=4.8.4 <6.1.0  ← TS 7 incompatible
+[06] npm view typescript@6 version; react-hooks peers; plugin-react peers; tailwind/vite peers;
+     vitest peers; prettier/eslint latest .................................. exit 0
+     → PIN typescript 6.0.3 (only line satisfying typescript-eslint peer)
+[07] npm view @types/react; @types/react-dom; @eslint/js; @testing-library/dom .... exit 0
+     → 19.3.4 / 19.3.0 / 10.0.1 / 10.4.2
+
+--- PHASE B: DESIGN.md written (before any component code) ---
+[08] write DESIGN.md .................................................. ok
+--- PHASE C: BUILD (manifest files) ---
+[09] write package.json, tsconfig.json, vite.config.ts, eslint.config.js,
+     .prettierrc.json, .prettierignore, .gitignore, index.html ........... ok
+[10] write src/types.ts, src/lib/dates.ts, src/lib/streaks.ts ............ ok
+[11] write src/lib/storage.ts ........................................... ok
+[12] ast_grep_replace HARBOR_COLORS → VALID_COLORS (storage.ts) .......... 2 replacements
+[13] write src/lib/sampleData.ts, src/index.css, src/main.tsx ............ ok
+[14] write src/features/habits/{colorClasses,HeatRail,HabitForm,
+     MomentumRail,HabitCard,EmptyState}.tsx .............................. ok
+[15] write src/App.tsx; edits: remove unused addDays/emptyState imports ... ok
+[16] write src/test/setup.ts, src/lib/streaks.test.ts, src/lib/storage.test.ts, src/App.test.tsx
+     + test/form fixes (useId for unique label ids, data-testid hooks) .... ok
+[17] write progress.json ................................................ ok
+
+--- PHASE D: EXECUTED VERIFICATION (ordered, fix-loop) ---
+[18] npm install ....................................................... exit 0 (0 vulnerabilities)
+     evidence/npm-install.log
+[19] npm run lint  (attempt 1) ......................................... exit 1
+     ERROR: HabitCard.tsx:1:25 'FormEvent' is defined but never used
+     diagnosis: leftover type import from draft (attempt 1 = diagnosis)
+[20] edit: remove unused `type FormEvent` import from HabitCard.tsx ....... ok
+[21] npm run lint  (attempt 2) ......................................... exit 0  ← PASS
+     evidence/lint.log
+[22] npm run typecheck (attempt 1) ...................................... exit 0  ← PASS
+     evidence/typecheck.log
+[23] npm test (attempt 1) ............................................... exit 1
+     4 failed | 23 passed:
+       a) toggle accessible name overridden by aria-label → /check off today/i not found
+       b) edit-flow query "Habit name" matched both add+edit forms
+       c) delete loop matched 5 buttons (getByRole → multiple)
+       d) storage.ts: version check ran before non-export detection → wrong message
+     diagnosis before patching (root causes above)
+[24] fixes: HabitCard toggle (drop aria-label, visible text "Done today — undo");
+     App.test scope to form[aria-label="Edit habit"]; getAllByRole[0] loop;
+     storage.ts add obj.version===undefined branch; drop now-unused formatDayShort import
+[25] npm test (attempt 2) ............................................... exit 0 (27/27) ← PASS
+     evidence/test.log
+[26] npm run build (attempt 1) .......................................... exit 0
+     vite 8.4.5 — 28 modules; dist/index.html 0.61 kB, css 21.77 kB, js 236.27 kB
+     evidence/build.log
+[27] npx prettier --check . ............................................. exit 1 (11 files)
+[28] npm run format ...................................................... exit 0
+     evidence/format.log
+[29] npm run lint + npm run typecheck (post-format) ...................... exit 0 / exit 0
+[30] npm test + npm run build (post-format) .............................. exit 0 (27/27) / exit 0
+[31] add guard-5 DOM test (rendered text scan for filler strings) ......... ok
+[32] ripgrep guard-4: hex|rgb|hsl|font-size px|bracket-units in src/*.ts(x)
+     → "No matches found" (0) ............................................ grep exit 0
+[33] ripgrep guard-5: (?i)lorem|todo|coming soon in src ................... 1 match =
+     App.test.tsx:118 — the assertion regex itself (self-match, documented)
+[34] ripgrep: bracket arbitrary units \[N(px|rem|em)\] in src ............. "No matches found" (0)
+[35] node -e WCAG contrast script (9 token pairs) ....................... exit 0
+     body 16.58:1, secondary 8.03:1, white/brand-600 7.43:1, white/mint-700 7.26:1,
+     brand-200/brand-900 8.42:1, coral-700 6.38:1, brand-700 9.64:1,
+     flame-700/white 3.78:1 (48px/800 display → AA large 3:1)
+[36] manifest completeness loop (29 files) ............................... FILES_CHECKED=29 MISSING=0 ZEROBYTE=0
+[37] Select-String src/index.css prefers-reduced-motion block ............ found (0.01ms !important)
+[38] npx prettier --check . (final) ...................................... exit 0
+[39] npm run lint (final) ................................................ exit 0
+[40] npm run typecheck (final) ........................................... exit 0
+[41] npm test (final) ................................................... exit 0 — 3 files, 28/28 tests
+     evidence/test.log
+[42] npm run build (final) ............................................... exit 0 — built in 517 ms
+     evidence/build.log
+[43] dist/assets/*.css Contains token checks ............................. all True
+     (--color-brand-600, --radius-card, --text-display, bg-mint-700,
+      rounded-card, shadow-card, min-h-11); dist js contains "Streakline" = True
+[44] Get-Content evidence\test.log ....................................... exit 0 (full output archived)
+[45] git rev-parse --is-inside-work-tree; git status .................... exit 128
+     "fatal: not a git repository" → repo state recorded; commit/push commands
+     handed to user per §10 (never run blind)
+
+--- NOT RUN (rung-limited, documented in VERIFY) ---
+[NR-1] All browser checks (1440×900, 390×844, console, screenshots,
+       computed styles, overflow, touch targets) — NO browser tool on this rung.
+[NR-2] Named web-search mechanisms (websearch → HTTP 402; context7-mcp /
+       last30days not present in harness) — substituted npm registry queries.
+
+--- FINAL GATE SUMMARY (fresh, post-all-edits) ---
+npm install      exit 0
+npm run lint     exit 0
+npm run typecheck exit 0
+npm test         exit 0  (28/28, 3 files)
+npm run build    exit 0
+prettier --check exit 0
+=====================================================================
