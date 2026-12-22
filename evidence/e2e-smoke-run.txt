@@ -1,0 +1,21 @@
+SynapseCanvas smoke e2e — archived run log
+Command: npm run test:e2e (playwright test, channel chrome, 1440x900)
+When: 2026-12-22 17:08:49 +05:30
+Commit under test: e444da8 (SynapseCanvas repo)
+Exit code: 0
+
+> synapsecanvas@1.0.0 test:e2e
+> playwright test
+
+
+Running 6 tests using 1 worker
+
+  ok 1 e2e\smoke.spec.ts:34:1 ÔÇ║ create node via dock persists across reload (3.5s)
+  ok 2 e2e\smoke.spec.ts:43:1 ÔÇ║ typing [[Rooftop signal]] in a note creates the auto-edge (2.0s)
+  ok 3 e2e\smoke.spec.ts:56:1 ÔÇ║ search filter dims non-matches and clears (2.4s)
+  ok 4 e2e\smoke.spec.ts:75:1 ÔÇ║ compile story modal shows the manuscript and closes on backdrop (2.2s)
+  ok 5 e2e\smoke.spec.ts:93:1 ÔÇ║ export ÔåÆ delete ÔåÆ reload ÔåÆ import round-trip restores the workspace (4.1s)
+  ok 6 e2e\smoke.spec.ts:128:1 ÔÇ║ delete asks for confirmation and honors both answers (2.4s)
+
+  6 passed (58.7s)
+

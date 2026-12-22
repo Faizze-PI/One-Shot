@@ -121,9 +121,14 @@ were never archived — pre-A1); AT8 is the first attempt with a full archived l
 | Export → delete → reload → Import round-trip | **PASS** — export captured valid v1 JSON (5 nodes/4 edges, 4776 B, `evidence/roundtrip-export.json`); destructive state persisted across reload (4/3); import restored 5/4 with all titles, no error alert |
 | Delete with confirm dialog | **PASS** — native `Delete "…"? This cannot be undone.` guard shown and honored |
 
-All rows above are in-run observations with no archived transcript (pre-A1);
-under the evidence-credibility rule they are assertion-only and must be
-re-archived in the v1.1 run before any version claim above v1.0.
+All rows above were originally in-run observations with no archived transcript
+(pre-A1). They have since been re-verified end-to-end by the automated smoke
+suite (`SynapseCanvas/e2e/smoke.spec.ts` — the six checks above, 6/6 green,
+exit 0; run log archived: `evidence/e2e-smoke-run.txt`, SynapseCanvas commit
+`e444da8`), which upgrades them from assertion-only to archived evidence. The
+Copy/Download actions themselves (visibility asserted only) and the E4
+round-trip transcript still require the v1.1 run before any version claim above
+v1.0.
 
 ### Defects the live run found → feedback into the system
 
@@ -148,6 +153,7 @@ re-archived in the v1.1 run before any version claim above v1.0.
 | `evidence/marker-visible.png` | Screenshot-pipeline certification, state A — controlled DOM mutation (120×120 magenta marker) present |
 | `evidence/marker-hidden.png` | Screenshot-pipeline certification, state B — marker removed; byte-identical to `canvas-1440.png` |
 | `evidence/pixel-probe-marker.json` | Probe report for the certification pair — 14 400 magenta px (visible) vs 0 (hidden) + full SHA-256 |
+| `evidence/e2e-smoke-run.txt` | Automated re-verification of the six functional checks below — smoke e2e 6/6, exit 0 (SynapseCanvas commit `e444da8`) |
 
 **Evidence certification note:** during the run the Playwright MCP read path
 served stale cached images, making screenshots appear inconsistent with the
