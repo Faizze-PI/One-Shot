@@ -197,9 +197,12 @@ Run in order, recording **command + exit code** for each:
 Before the final claim, run the project-wide command even when the fix touched one
 file; any failure anywhere goes in VERIFY by name — a red test observed and
 unreported falsifies the report. Regression fixes get a red-green proof: break the
-fix → test fails → restore → passes.
+changed code or the dependency path the test asserts on — mutate the production
+behavior, never the test — observe the fail, then restore → passes. A "proof" that
+breaks the test itself is invalid.
 On non-zero exit: **root-cause first** — read the full error/stack, reproduce
-reliably, check what changed; separate observed symptom from inferred cause, and
+consistently (same command and steps, two consecutive runs that both reproduce
+it), check what changed; separate observed symptom from inferred cause, and
 land no edit until one credible mechanism explains the evidence. Attempt 1 is
 diagnosis, not a patch. Fix → re-run that check (≤3 attempts → document FAIL with
 log excerpt, fix, attempt count, and before/after exit codes; after 3 failures the
@@ -259,6 +262,9 @@ Evidence table with columns: Check | Command or observation | Result | Fix / att
   - any fixed check: note the fix, the attempt count, and before/after exit codes
   - team runs: the table is produced by the independent verifier subagent and
     re-checked by the lead — cite `verifier` and any fix rounds (lane → re-verify)
+  - handoff state: per-lane status (complete / incomplete + blocker), every
+    unverified item with its owning lane and next action, and the plan-mode gate
+    state (consumed / pending approval)
   (Every §8 assertion maps to exactly one row — PASS, FAIL, or NOT RUN.)
 
 ## RUN
@@ -341,9 +347,18 @@ input to you.
 
 **Context & resume:** if the run is compacted or resumes in a new session, FIRST
 re-read the workspace (including rule 11) and continue from recorded state.
-Maintain `progress.json` — status per manifest file and per Phase D check —
-updated after every fix-loop cycle. Never delete, weaken, or skip a failing test
-to make the suite green; fix the code.
+Maintain `progress.json` — status per manifest file and per Phase D check, plus
+per-lane status (team runs) and the plan-mode gate state — updated after every
+fix-loop cycle, so a resume continues from it without re-asking anything. Never
+delete, weaken, or skip a failing test to make the suite green; fix the code.
+
+**Git & destructive ops:** the default end state is a committed manifest on the
+tracked branch, pushed to its remote. No repository (or no remote) → VERIFY states
+the repo state and lists the exact commands to commit and push — never run them
+blind. Destructive operations (force-push, `reset --hard`, rebase, amending pushed
+history, branch or file deletion outside the manifest) are out of autonomous scope:
+record them as `NOT RUN — requires user confirmation` with the exact command for
+the user, then hand off. Never widen scope by rewriting history.
 
 If the scope cannot be completed within these rules, shrink the SCOPE (move cuts to
 PHASE 2) — never shrink quality, evidence, or completeness.
